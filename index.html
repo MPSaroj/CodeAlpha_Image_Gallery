@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>📸 Gallery Pro</h1>
+            </div>
+            <div class="nav-controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by title...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="nav-buttons">
+                    <button id="themeToggle" class="theme-btn" title="Toggle dark/light mode">🌙</button>
+                    <button id="slideshowToggle" class="slideshow-btn" title="Start slideshow">▶️ Slideshow</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Explore Beautiful Images</h2>
+            <p class="hero-subtitle">Discover stunning photography from around the world</p>
+        </div>
+    </section>
+
+    <!-- Filter and Sort Controls -->
+    <section class="controls-section">
+        <div class="controls-container">
+            <div class="filter-controls">
+                <label for="categoryFilter">Filter by Category:</label>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="nature">Nature</option>
+                    <option value="animals">Animals</option>
+                    <option value="technology">Technology</option>
+                    <option value="travel">Travel</option>
+                    <option value="food">Food</option>
+                    <option value="architecture">Architecture</option>
+                    <option value="people">People</option>
+                </select>
+            </div>
+
+            <div class="sort-controls">
+                <label for="sortBy">Sort by:</label>
+                <select id="sortBy" class="filter-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="a-z">A to Z</option>
+                    <option value="z-a">Z to A</option>
+                </select>
+            </div>
+
+            <button id="uploadBtn" class="upload-btn">📤 Upload Image</button>
+            <button id="favoritesBtn" class="favorites-btn">❤️ Favorites</button>
+        </div>
+    </section>
+
+    <!-- Upload Section (Hidden by default) -->
+    <section id="uploadSection" class="upload-section hidden">
+        <div class="upload-container">
+            <h3>Upload New Image</h3>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <p>📁 Drag and drop images here or click to select</p>
+                </div>
+            </div>
+            <input type="file" id="fileInput" class="file-input" accept="image/*" multiple>
+            <div id="uploadPreview" class="upload-preview"></div>
+            <button id="cancelUpload" class="cancel-btn">Cancel</button>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-section">
+        <div class="gallery-container">
+            <div id="galleryGrid" class="gallery-grid">
+                <!-- Gallery items will be inserted here by JavaScript -->
+            </div>
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Loading images...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Load More Button -->
+    <div class="load-more-container">
+        <button id="loadMoreBtn" class="load-more-btn">Load More Images</button>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox hidden">
+        <div class="lightbox-container">
+            <div class="lightbox-header">
+                <h3 id="lightboxTitle"></h3>
+                <button class="close-btn" id="closeLightbox">&times;</button>
+            </div>
+
+            <div class="lightbox-content">
+                <button class="nav-btn prev-btn" id="prevBtn">&#10094;</button>
+                <div class="image-wrapper">
+                    <img id="lightboxImage" src="" alt="Preview">
+                    <div id="zoomControls" class="zoom-controls">
+                        <button id="zoomInBtn" class="zoom-btn">🔍+</button>
+                        <button id="zoomOutBtn" class="zoom-btn">🔍-</button>
+                        <button id="resetZoomBtn" class="zoom-btn">↺</button>
+                    </div>
+                </div>
+                <button class="nav-btn next-btn" id="nextBtn">&#10095;</button>
+            </div>
+
+            <div class="lightbox-info">
+                <div class="info-item">
+                    <span class="info-label">Category:</span>
+                    <span id="lightboxCategory"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date:</span>
+                    <span id="lightboxDate"></span>
+                </div>
+            </div>
+
+            <div class="lightbox-actions">
+                <button id="favoriteLightboxBtn" class="action-btn favorite-btn">❤️ Favorite</button>
+                <button id="downloadBtn" class="action-btn download-btn">⬇️ Download</button>
+                <button id="shareBtn" class="action-btn share-btn">🔗 Share</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn hidden">↑</button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About</h4>
+                <p>Modern Image Gallery - A beautiful showcase of photography from around the world.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#galleryGrid">Gallery</a></li>
+                    <li><a href="#" id="footerFavoritesLink">Favorites</a></li>
+                    <li><a href="#uploadBtn">Upload</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Modern Image Gallery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
